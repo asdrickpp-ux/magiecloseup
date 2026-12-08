@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020904">
+<title>ASDRICK TOUCH — Protocole</title>
+<style>
+:root{color-scheme:dark;--green:#42ff79;--dim:#8bffa8;--deep:#020904;--panel:rgba(0,12,4,.86)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--deep);color:#eaffef;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+body{min-height:100svh;overflow:hidden}
+#matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.48;pointer-events:none}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#001b08 4px);opacity:.2}
+.app{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:max(24px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:11px;width:min(100%,520px);border-bottom:1px solid #42ff7938;padding:0 0 14px}
+.brand-icon{width:38px;height:38px;border:1px solid var(--green);display:grid;place-items:center;color:var(--green);font-size:22px;text-shadow:0 0 13px var(--green);box-shadow:0 0 15px #42ff7922}
+.brand-title{font-size:11px;letter-spacing:.24em;color:#eaffef}
+.brand-sub{font-size:9px;color:#75bc84;letter-spacing:.16em;margin-top:5px}
+.main{flex:1;width:min(100%,520px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px 0}
+.tag{color:#74bc82;font-size:9px;letter-spacing:.28em;margin-bottom:12px}
+h1{font-size:clamp(23px,7vw,34px);line-height:1.15;font-weight:600;letter-spacing:.04em;text-align:center;margin:0 0 10px;color:#ecfff0;text-shadow:0 0 17px #42ff7940}
+.lede{min-height:42px;text-align:center;color:#8eb797;font:12px/1.6 Arial,sans-serif;margin:0 0 22px}
+.terminal{width:100%;min-height:206px;border:1px solid #42ff7955;background:var(--panel);box-shadow:0 0 35px #00ff4114,inset 0 0 25px #00ff4109;padding:16px 15px;position:relative;overflow:hidden}
+.terminal:before{content:"SYSTEM CONSOLE  /  NFC LINK";display:block;color:#62c578;font-size:9px;letter-spacing:.16em;border-bottom:1px solid #42ff7928;padding-bottom:10px;margin-bottom:10px}
+.lines{display:flex;flex-direction:column;gap:9px}
+.line{font-size:clamp(10px,2.8vw,12px);line-height:1.4;color:#a6ffb7;overflow-wrap:anywhere;animation:appear .24s ease-out}
+.line .ok{color:var(--green);text-shadow:0 0 10px #42ff79}
+.line .prefix{color:#5da96e}
+.cursor{display:inline-block;width:7px;height:13px;background:var(--green);vertical-align:-2px;margin-left:4px;animation:blink .8s steps(2) infinite}
+.controls{min-height:64px;display:grid;place-items:center;margin-top:20px;width:100%}
+button{font:700 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;min-height:48px;padding:0 22px;color:#06150a;background:var(--green);border:1px solid #b1ffc2;box-shadow:0 0 22px #42ff7955;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+button[hidden]{display:none}
+.answer{display:none;align-items:center;justify-content:center;gap:8px;min-height:120px;color:var(--green);font-size:clamp(58px,19vw,96px);font-weight:800;line-height:1;text-shadow:0 0 12px #42ff79,0 0 38px #42ff7966;animation:glitch .5s steps(2) 2}
+.answer.show{display:flex}
+.answer .suit{font-size:.84em}
+.note{font-size:9px;color:#6b9c75;letter-spacing:.16em;text-align:center;margin-top:18px}
+.footer{width:min(100%,520px);border-top:1px solid #42ff7928;padding-top:12px;color:#55785d;font-size:8px;letter-spacing:.18em;text-align:center}
+@keyframes blink{50%{opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glitch{0%,100%{transform:translate(0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,1px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<main class="app">
+<header class="brand"><div class="brand-icon">A</div><div><div class="brand-title">ASDRICK TOUCH</div><div class="brand-sub">PROTOCOLE DE RÉVÉLATION</div></div></header>
+<section class="main" aria-live="polite">
+<div class="tag">SESSION NFC // EN ATTENTE</div>
+<h1 id="headline">Initialisation du protocole</h1>
+<p class="lede" id="lede">Veuillez patienter pendant la connexion.</p>
+<div class="terminal" role="log" aria-live="polite"><div class="lines" id="lines"><div class="line"><span class="prefix">&gt; </span>Démarrage du système<span class="cursor"></span></div></div></div>
+<div class="controls">
+<button id="reveal" hidden>Accéder à la révélation</button>
+<div class="answer" id="answer" aria-label="Dix de pique"><span>10</span><span class="suit">♠</span></div>
+<button id="restart" hidden>Relancer le protocole</button>
+</div>
+<div class="note" id="note">NE TOUCHEZ PAS L’ÉCRAN PENDANT L’ANALYSE</div>
+</section>
+<footer class="footer">ASDRICK TOUCH <span aria-hidden="true">·</span> CONNEXION SÉCURISÉE</footer>
+</main>
+<script>
+(()=> {
+ const canvas=document.getElementById('matrix'),ctx=canvas.getContext('2d');
+ let w=0,h=0,cols=[],font=15,raf=0;
+ const chars='01アイウエオカキクケコサシスセソタチツテト';
+ function resize(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);font=Math.max(13,Math.min(17,w/24));ctx.font=font+'px monospace';cols=Array.from({length:Math.ceil(w/font)},()=>Math.random()*-35)}
+ function rain(){ctx.fillStyle='rgba(2,9,4,.12)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#22dc53';ctx.font=font+'px monospace';for(let i=0;i<cols.length;i++){const y=cols[i]*font;ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*font,y);if(y>h&&Math.random()>.975)cols[i]=0;cols[i]++}raf=requestAnimationFrame(rain)}
+ addEventListener('resize',resize,{passive:true});resize();rain();
+ const lines=document.getElementById('lines'),headline=document.getElementById('headline'),lede=document.getElementById('lede'),reveal=document.getElementById('reveal'),answer=document.getElementById('answer'),restart=document.getElementById('restart'),note=document.getElementById('note');
+ const sequence=[
+  ['[SCAN]','Lecture de la prédiction en cours...'],
+  ['[LINK]','Connexion au cerveau du spectateur...'],
+  ['[SYNC]','Synchronisation des données...'],
+  ['[OK]','Connexion établie.'],
+  ['[READY]','Protocole prêt.']
+ ];
+ let timer;
+ function runSequence(){
+  clearTimeout(timer);lines.innerHTML='';headline.textContent='Initialisation du protocole';lede.textContent='Veuillez patienter pendant la connexion.';reveal.hidden=true;restart.hidden=true;answer.classList.remove('show');note.textContent='NE TOUCHEZ PAS L’ÉCRAN PENDANT L’ANALYSE';
+  const first=document.createElement('div');first.className='line';first.innerHTML='<span class="prefix">&gt; </span>Démarrage du système';lines.appendChild(first);
+  let i=0;function next(){if(i>=sequence.length){headline.textContent='Connexion établie';lede.textContent='Le protocole est prêt.';note.textContent='TOUCHEZ POUR LANCER LA RÉVÉLATION';reveal.hidden=false;return}
+   const [label,msg]=sequence[i++],row=document.createElement('div');row.className='line';row.innerHTML='<span class="prefix">'+label+' </span>'+msg.replace('établie','<span class="ok">établie</span>').replace('prêt','<span class="ok">prêt</span>');lines.appendChild(row);timer=setTimeout(next,2200)}
+  timer=setTimeout(next,1000)
+ }
+ reveal.addEventListener('click',()=>{reveal.hidden=true;answer.classList.add('show');headline.textContent='Révélation';lede.textContent='La prédiction est révélée.';note.textContent='';restart.hidden=false});
+ restart.addEventListener('click',runSequence);
+ runSequence();
+})();
+</script>
+</body>
+</html>

@@ -1,2 +1,0 @@
-# magiecloseup
-style hack
